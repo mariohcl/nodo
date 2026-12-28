@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixel repara el computador</title>
+<meta name="description" content="Aprende a programar jugando. Dale instrucciones a Pixel y repara el computador en 40 niveles. Gratis y sin crear cuenta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Pixel repara el computador">
+<meta property="og:description" content="Aprende a programar jugando. Dale instrucciones a Pixel y repara el computador en 40 niveles. Gratis y sin crear cuenta.">
+<meta property="og:url" content="https://mariohcl.github.io/pixel/">
+<meta property="og:image" content="https://mariohcl.github.io/pixel/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8c751">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="Juego en español para aprender a programar desde cero, con 40 niveles en cuatro mundos que se van desbloqueando. Pixel, un cuadradito con ojos, repara un computador: en Pantalla pinta pixeles (pasos y bucles), en Red separa correos de virus (condicionales), en Memoria maneja cajas con números (variables) y en Procesador arma piezas (funciones y recursión). Muestra cada solución en JavaScript explicada línea por línea. Coding puzzle con teclas grandes, monitor coral y fondo ámbar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=JetBrains+Mono:wght@600&display=swap">
 <style>
@@ -25,22 +38,37 @@ h1,h2,p{margin:0}
 <body>
 <style>
 #map{max-width:1080px;width:100%;margin:auto;padding:20px 16px 32px}
-#hero{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:22px;flex-wrap:wrap}
-#hero>div:first-child{width:112px;height:112px;animation:fl 2.4s infinite ease-in-out}
-@keyframes fl{50%{transform:translateY(-10px) rotate(-3deg)}}
-#hero h1{font-size:clamp(32px,6vw,50px);line-height:1;font-weight:800;margin-bottom:12px;max-width:11em}
-#wd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+#hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px 40px;margin-bottom:26px}
+#hero h1{font-size:clamp(34px,5.6vw,56px);line-height:1;font-weight:800;margin-bottom:12px}
+#hero p{font-size:clamp(18px,2.2vw,22px);line-height:1.25;margin-bottom:18px;max-width:24em}
+#hero .big{min-height:64px;font-size:24px;padding:0 44px}
+#hero small{display:block;margin-top:12px;font-size:16px}
+#dm{background:var(--c);border-radius:26px;padding:12px 12px 24px;box-shadow:inset 0 -9px 0 #c43f28,inset 0 4px 0 #ff8a72;--z:clamp(44px,6vw,66px)}
+#dm>div{background:radial-gradient(circle at 50% 40%,#1a2a86,#00093c 80%);border-radius:16px;padding:calc(var(--z)*.55) 0 16px;display:grid;justify-items:center;gap:18px}
+#dm .tr{position:relative;display:flex}
+#dm .tr i{width:var(--z);height:var(--z);border:3px solid #ff9c8a;background:#ef5b4126;border-radius:9px;scale:.93;position:relative;overflow:hidden}
+#dm .tr i::after{content:"";position:absolute;inset:-3px;background:#ef5b41;box-shadow:inset 0 -6px 0 #0002;animation:var(--t) 5s infinite}
+#dm .tr i:first-child::after{animation:none}
+#dm .tr u{position:absolute;left:0;top:calc(var(--z)*-.14);width:var(--z);height:var(--z);animation:dp 5s infinite}
+#dm .or{display:flex;gap:8px}
+#dm .or i{width:46px;height:46px;border-radius:12px;background:var(--cream);padding:7px;animation:d2 5s infinite;animation-delay:var(--t)}
+@keyframes f1{0%,16%{opacity:0}20%,93%{opacity:1}97%,100%{opacity:0}}@keyframes f2{0%,36%{opacity:0}40%,93%{opacity:1}97%,100%{opacity:0}}@keyframes f3{0%,56%{opacity:0}60%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes d2{0%{transform:none}3%,10%{transform:translateY(-6px);background:#f8c751}16%,100%{transform:none}}
+@keyframes dp{0%,12%{transform:none}20%,32%{transform:translateX(100%)}40%,52%{transform:translateX(200%)}60%,92%{transform:translateX(300%);opacity:1}96%{transform:translateX(300%);opacity:0}97%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+#ft{text-align:center;padding-top:26px}#ft a{color:inherit;display:inline-block;padding:10px}
+@media(max-width:720px){#hero{grid-template-columns:minmax(0,1fr);text-align:center}#hero p{margin-inline:auto}#dm{width:100%;max-width:380px;margin:auto}}
+#wd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}.wo.op1{grid-column:1/-1}
 .wo{border-radius:24px;padding:16px 18px 20px;background:var(--bgc);color:var(--fg)}
 .wo h2{font-size:26px;line-height:1.1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .wo h2 span{font-size:16px}
 .wo p{margin:2px 0 12px}
-.wo div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.wo div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(min-width:760px){.wo div{grid-template-columns:repeat(12,minmax(0,1fr))}}
 .wo button{height:46px;border-radius:12px;background:#fff6e3;color:var(--ink);font-weight:800;box-shadow:0 4px 0 #0004}
 .wo .ok{background:var(--a)}
 .wo button:disabled{background:#fff6e34d;box-shadow:none;cursor:default;display:grid;place-items:center}.wo button:disabled svg{width:22px;height:22px;opacity:.75}
 .wo .nxt{outline:4px solid #fff;animation:bk 1.1s infinite}
 </style>
-<section id="map"><div id="hero"><div id="hp"></div><div><h1>Pixel repara el computador</h1><button class="big" id="play">Jugar</button></div></div><div id="wd"></div></section>
+<section id="map"><div id="hero"><div><h1>Pixel repara el computador</h1><p>Aprende a programar jugando. Dale instrucciones a Pixel, aprieta ¡Vamos! y mira qué pasa.</p><button class="big" id="play">Jugar</button><small>40 niveles, desde cero. Sin crear cuenta.</small></div><div id="dm" aria-hidden="true"><div><div class="tr"><i></i><i style="--t:f1"></i><i style="--t:f2"></i><i style="--t:f3"></i><u id="hp"></u></div><div class="or" id="ho"></div></div></div></div><div id="wd"></div><p id="ft"><a href="https://nodopixel.cl">Hecho por NodoPixel</a></p></section>
 <style>
 #game{flex:1;display:flex;flex-direction:column}
 #bar{display:flex;gap:8px;align-items:center;width:100%;max-width:900px;margin:0 auto;padding:10px 12px 8px}
@@ -57,8 +85,8 @@ h1,h2,p{margin:0}
 #bd{position:absolute;inset:70px 12px 14px;display:grid;place-items:center}
 #mp{position:relative}#mp.net{width:100%;height:100%}
 .x{position:absolute;width:var(--s0);height:var(--s0);border-radius:12%;box-shadow:inset 0 calc(var(--s0)*-.1) 0 #0002,inset 0 calc(var(--s0)*.07) 0 #fff4;scale:.95}
-.mis{background:#ffffff14!important;box-shadow:none;border:3px dashed #fff;animation:bk 1.1s infinite}
-@keyframes bk{50%{opacity:.35}}
+.mis{background:color-mix(in srgb,var(--cc) 22%,transparent)!important;box-shadow:none;border:3px solid color-mix(in srgb,var(--cc) 65%,#fff);animation:bk 1.1s infinite}
+@keyframes bk{50%{opacity:.6}}
 .wo .nxt{animation-name:nx}@keyframes nx{50%{outline-color:#fff0}}
 .pop{animation:pop .3s}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.25)}}
 .smu{background:#8b93b8;transform:rotate(12deg)}
@@ -84,18 +112,23 @@ h1,h2,p{margin:0}
 </style>
 <section id="game" hidden>
 <div id="bar"><button id="bm">Mapa</button><b id="ti"></b><button id="bs" aria-label="Sonido"></button><button id="bc" aria-label="Ver mi código">&lt;/&gt;</button><button id="bh">Ayuda</button></div>
-<div id="mon"><div id="sc"><div id="say" role="status"></div><div id="bd"><div id="mp"></div></div></div></div>
+<div id="mon"><div id="sc"><div id="say"></div><div id="bd"><div id="mp"></div></div></div></div>
 <style>
 #pn{padding:14px 12px 18px;display:grid;gap:14px;justify-items:center;position:relative}
 #pr{display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;align-items:center;min-height:66px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-.sl{min-width:56px;height:56px;border-radius:14px;border:3px dashed #a87a1c;background:#ffffff59;display:grid;place-items:center;font-weight:800;padding:0 6px}
+.sl{position:relative;min-width:56px;height:56px;border-radius:14px;border:0;background:#d9a52f;box-shadow:inset 0 5px 0 #b98a2b;display:grid;place-items:center;font-weight:800;padding:0 6px}
 .sl.q{border-radius:28px}
-.sl.nx{border:3px solid var(--v);background:#fff}
+.sl.nx{box-shadow:0 0 0 4px var(--v);background:#fff}
+.sl small{position:absolute;left:-5px;top:-7px;min-width:21px;height:21px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;line-height:21px;z-index:1}
+#inf{min-height:34px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.15}
+#inf b{font-weight:800}#inf .no{background:#fff;color:#a51f0a;border-radius:12px;padding:7px 14px;font-weight:800;box-shadow:0 0 0 3px #ef5b41}#inf .gu{background:var(--v);color:#fff;border-radius:12px;padding:7px 14px;font-weight:800}
+.ky,#go{position:relative}.hand{position:absolute;left:52%;top:58%;width:44px;height:44px;pointer-events:none;z-index:4;animation:hd 1s infinite}
+@keyframes hd{50%{transform:translate(8px,10px)}}
 .sl.f,.ky{background:var(--cream);border:0;box-shadow:0 5px 0 #b98a2b,inset 0 0 0 2px #fff}
 .sl.fx{background:#e9d3a0;box-shadow:inset 0 0 0 3px #b98a2b;cursor:default}
 .sl svg,.ky svg{width:36px;height:36px}
-.sl.on{transform:translateY(-6px) scale(1.12);outline:4px solid var(--v)}.sl.bad{outline:4px solid #c22a12}
+.sl.on{transform:translateY(-6px) scale(1.12);outline:4px solid var(--v)}.sl.bad{outline:5px solid #c22a12;animation:sad .4s 3}
 .bx{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:9px 12px;border-radius:22px;background:#ffffff70;border:3px solid var(--ink);font-weight:800}
 .bx.pz{border-color:#12804a;background:#c8f3d9}.bx.pz>i{width:36px;height:36px}
 .if{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center}
@@ -112,11 +145,13 @@ h1,h2,p{margin:0}
 #go{height:66px;padding:0 26px;border-radius:16px;background:var(--go);color:#fff;font-weight:800;font-size:22px;box-shadow:0 5px 0 #51019c}
 .tap{animation:tap 1s infinite}
 @keyframes tap{50%{transform:scale(1.08);box-shadow:0 0 0 7px #8609fb66}}
+#pal{position:sticky;bottom:0;z-index:6;background:var(--a);padding:8px 0;width:100%}
 #wn{position:absolute;inset:0;background:var(--a);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:10px;z-index:9}
 #wn b{font-size:25px;line-height:1.1}
-@media(max-width:480px){#mon{flex-basis:300px;padding:12px 12px 28px;border-radius:24px}#pn{gap:10px;padding-top:10px}#pal{gap:8px}.ky.t{min-width:64px;padding:5px 4px}.ky{min-width:60px}#go{padding:0 14px;font-size:19px}.sl{min-width:50px;height:50px}.bx{padding:6px 8px;gap:6px 8px}#bar{gap:6px}#bar b{font-size:16px}#say span{font-size:17px}.big,.alt{padding:0 16px;font-size:18px}}
+@media(max-width:480px){#mon{flex-basis:300px;padding:12px 12px 28px;border-radius:24px}#pn{gap:10px;padding-top:10px}#pal{gap:8px}.ky.t{min-width:64px;padding:5px 4px}.ky{min-width:60px}#go{padding:0 14px;font-size:19px}.sl{min-width:50px;height:50px}.bx{padding:6px 8px;gap:6px 8px}#bar{gap:6px}#bar b{font-size:16px}#say span{font-size:17px}.big,.alt{padding:0 16px;font-size:18px}#mon{flex-basis:230px}#pn{padding-bottom:6px;gap:6px}#inf{font-size:15px;min-height:30px}.sl{min-width:46px;height:46px}.ky,#go{height:58px}.nn button{width:40px;height:40px}.nn{gap:4px;font-size:18px}.bx{padding:5px 8px}#pr{gap:8px;min-height:54px}#bd{inset:62px 8px 10px}}
+@media(max-height:540px) and (min-width:560px){#game{height:100dvh;flex:none;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);column-gap:4px}#bar{grid-column:1/-1;max-width:none;padding:6px 12px}#bar button{height:40px}#mon{width:auto;margin:0 0 8px 10px;padding:9px 9px 20px;border-radius:20px;max-width:none}#mon::after{bottom:8px;height:6px}#say{top:7px}#say span{font-size:16px;padding:4px 12px}#bd{inset:42px 8px 8px}#pn{overflow:auto;align-content:center;align-content:safe center;padding:4px 10px 0;gap:6px}#inf{font-size:15px;min-height:28px}.sl{min-width:46px;height:46px}.ky,.ky.t{height:52px;min-width:54px}.ky svg,.ky.t svg{width:27px;height:27px}#go{height:52px;font-size:18px;padding:0 16px}#pal{gap:6px;padding:5px 0}.bx{padding:4px 8px}.nn button{width:40px;height:40px}.card{gap:8px;padding:14px}.card>.px{display:none}.big,.alt{min-height:46px}}
 </style>
-<div id="pn"><div id="pr"></div><div class="row" id="pal"></div><div id="wn" hidden></div></div>
+<div id="pn"><div id="inf" role="status"></div><div id="pr"></div><div class="row" id="pal"></div><div id="wn" hidden></div></div>
 </section>
 <style>
 #md{position:fixed;inset:0;background:#00093ccc;z-index:30;display:grid;place-items:center;padding:14px;overflow:auto}
@@ -197,20 +232,20 @@ const s=n=>Array.from({length:n},()=>({t:'s'})),F=(...k)=>k.map(x=>({t:'s',f:x})
 const V4={v:5,m:4,f:6},CAN={L:4,l:4,R:5,r:5};
 const W=[
 {n:'Pantalla',d:'Pasos y repeticiones',bg:'#ef5b41',fg:'#00093c',L:[
-{id:'p1',g:['.cc.cc.','ccccccc','ccccccc','.ccccc.','..ccc..','...c...'],st:[1,2],q:'Pinta los pixeles que faltan',p:[0],m:s(3),a:[0,0,0],w:'¡Reparaste el corazón!',h:'Faltan 3 pixeles hacia la derecha: una flecha por cada uno.',
- in:['Hola, soy Pixel','A este ícono le faltan pixeles. Toca las flechas para decirme por dónde ir, y después aprieta ¡Vamos!',['#px',ar(0),ar(0),ar(0)]]},
-{id:'p2',g:['.aaaaa.','aaaaaaa','aakakaa','aaaaaaa','akaaaka','akkkkka','.aaaaa.'],st:[1,4],q:'Devuélvele la sonrisa',p:[0,1],m:s(4),a:[1,0,0,0],w:'El orden de los pasos importa',h:'Primero hay que bajar una vez. Después, todo a la derecha.'},
-{id:'p3',g:['...c...','..ccc..','.ccccc.','ccccccc','.bbbbb.','.bbkbb.','.bbkbb.'],st:[1,6],q:'Arregla la pared de la casa',p:[0,1,3],m:s(4),a:[3,3,0,0],w:'Un programa es una lista de pasos',h:'Sube dos veces y después avanza dos.'},
-{id:'p4',g:['bbbbbbbb.','baaaaaabb','baaaaaabb','bbbbbbbb.'],st:[1,1],q:'Carga la batería: una flecha, cinco veces',p:[0,1],m:[R(s(1),5)],a:[0],w:'Eso es un bucle: repetir sin escribir de nuevo',h:'Pon la flecha derecha adentro de la caja. La caja la repite 5 veces.',
+{id:'p1',g:['.cc.cc.','ccccccc','ccccccc','.ccccc.','..ccc..','...c...'],st:[1,2],q:'Agrega 3 flechas para completar el corazón',p:[0],m:s(3),a:[0,0,0],w:'¡Reparaste el corazón!',h:'Faltan 3 pixeles hacia la derecha: una flecha por cada uno.',
+ in:['Así se juega','Cada flecha es una instrucción. Ponlas en orden, aprieta ¡Vamos! y Pixel las sigue una por una, pintando por donde pasa.',['#px',ar(0),ar(0),ar(0)]]},
+{id:'p2',g:['.aaaaa.','aaaaaaa','aakakaa','aaaaaaa','akaaaka','akkkkka','.aaaaa.'],st:[1,4],q:'Agrega 4 flechas para devolverle la sonrisa',p:[0,1],m:s(4),a:[1,0,0,0],w:'El orden de los pasos importa',h:'Primero hay que bajar una vez. Después, todo a la derecha.'},
+{id:'p3',g:['...c...','..ccc..','.ccccc.','ccccccc','.bbbbb.','.bbkbb.','.bbkbb.'],st:[1,6],q:'Agrega 4 flechas para arreglar la pared',p:[0,1,3],m:s(4),a:[3,3,0,0],w:'Un programa es una lista de pasos',h:'Sube dos veces y después avanza dos.'},
+{id:'p4',g:['bbbbbbbb.','baaaaaabb','baaaaaabb','bbbbbbbb.'],st:[1,1],q:'Carga la batería: pon una flecha en la caja',p:[0,1],m:[R(s(1),5)],a:[0],w:'Eso es un bucle: repetir sin escribir de nuevo',h:'Pon la flecha derecha adentro de la caja. La caja la repite 5 veces.',
  in:['La caja de repetir','Todo lo que pongas dentro de esta caja se hace varias veces. Una sola flecha vale por cinco.',[ar(0),'× 5','=',ar(0),ar(0),ar(0),ar(0),ar(0)]]},
-{id:'p5',g:['b......','bb.....','bbb....','bbbb...','bbbbb..','bbbbbb.','bbb....'],st:[0,0],q:'¿Qué se repite? ¿Cuántas veces?',p:[0,1],m:[R(s(2))],a:[1,0],c:[5],w:'¡El cursor quedó como nuevo!',h:'Es siempre lo mismo: bajar y avanzar. Con el + cambias cuántas veces.',
+{id:'p5',g:['b......','bb.....','bbb....','bbbb...','bbbbb..','bbbbbb.','bbb....'],st:[0,0],q:'Arregla el cursor: ¿qué se repite y cuántas veces?',p:[0,1],m:[R(s(2))],a:[1,0],c:[5],w:'¡El cursor quedó como nuevo!',h:'Es siempre lo mismo: bajar y avanzar. Con el + cambias cuántas veces.',
  in:['Tú eliges cuántas veces','Ahora caben dos flechas en la caja. Con los botones − y + decides cuántas veces se repiten.',[ar(90),ar(0),'×','?']]},
-{id:'p6',g:['aaa.....','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa'],st:[0,1],q:'Primero una caja, después la otra',p:[0,1],m:[R(s(1)),R(s(1))],a:[0,1],c:[7,4],w:'Dos bucles seguidos',h:'Cuenta los pixeles: 7 hacia la derecha y 4 hacia abajo.'},
-{id:'p7',g:['vvvvvv.','vvbbvvv','vvbbvvv','vvvvvvv','vbbbbbv','vbbbbbv','vvvvvvv'],st:[0,3],q:'Repite, y termina con dos pasos',p:[0,1],m:[R(s(1)),...s(2)],a:[0,1,1],c:[5],w:'Puedes mezclar bucles y pasos sueltos',h:'Son 5 a la derecha. Lo que queda son dos pasos hacia abajo.'},
+{id:'p6',g:['aaa.....','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa'],st:[0,1],q:'Completa la carpeta: primero una caja, después la otra',p:[0,1],m:[R(s(1)),R(s(1))],a:[0,1],c:[7,4],w:'Dos bucles seguidos',h:'Cuenta los pixeles: 7 hacia la derecha y 4 hacia abajo.'},
+{id:'p7',g:['vvvvvv.','vvbbvvv','vvbbvvv','vvvvvvv','vbbbbbv','vbbbbbv','vvvvvvv'],st:[0,3],q:'Arregla el disquete: repite y termina con dos pasos',p:[0,1],m:[R(s(1)),...s(2)],a:[0,1,1],c:[5],w:'Puedes mezclar bucles y pasos sueltos',h:'Son 5 a la derecha. Lo que queda son dos pasos hacia abajo.'},
 {id:'p8',g:['...b...','..bbb..','..bsb..','..bbb..','.cbbbc.','ccbbbcc','...a...'],st:[2,1],q:'Baja, cruza y sube: arregla el cohete',p:[0,1,3],m:[R(s(1)),R(s(1)),R(s(1))],a:[1,0,3],c:[4,2,4],w:'¡Listo para despegar!',h:'Baja 4, avanza 2 y sube 4.'},
 {id:'p9',g:['sssssss','sbbbbbs','sbbbbbs','sbbbbbs','sssssss'],st:[0,0],q:'Da la vuelta completa a la ventana',p:[0,1,2,3],m:[R(s(1)),R(s(1)),R(s(1)),R(s(1))],a:[0,1,2,3],c:[6,4,6,3],w:'Cuatro bucles, una vuelta entera',h:'Derecha 6, abajo 4, izquierda 6 y arriba 3.'},
-{id:'p10',g:['a..a..a','aa.a.aa','aaaaaaa','aaaaaaa','ccccccc'],st:[0,3],q:'Encuentra el dibujo que se repite',p:[0,1,3],m:[R(s(4))],a:[0,3,0,1],c:[3],w:'Encontraste un patrón. Eso hacen los programadores',h:'Avanza, sube, avanza, baja. Y otra vez lo mismo.'},
-{id:'p11',g:['ggg....','ggggg..','ggggggg','ggggggg'],st:[0,0],q:'Una caja dentro de otra caja',p:[0,1],m:[R([R(s(1)),...s(1)])],a:[0,1],c:[3,2],w:'Bucles anidados: uno dentro de otro',h:'La caja chica avanza 2. Después se baja 1. Todo eso, 3 veces.',
+{id:'p10',g:['a..a..a','aa.a.aa','aaaaaaa','aaaaaaa','ccccccc'],st:[0,3],q:'Arregla la corona: encuentra lo que se repite',p:[0,1,3],m:[R(s(4))],a:[0,3,0,1],c:[3],w:'Encontraste un patrón. Eso hacen los programadores',h:'Avanza, sube, avanza, baja. Y otra vez lo mismo.'},
+{id:'p11',g:['ggg....','ggggg..','ggggggg','ggggggg'],st:[0,0],q:'Completa la escalera: una caja dentro de otra',p:[0,1],m:[R([R(s(1)),...s(1)])],a:[0,1],c:[3,2],w:'Bucles anidados: uno dentro de otro',h:'La caja chica avanza 2. Después se baja 1. Todo eso, 3 veces.',
  in:['Repetir dentro de repetir','La caja chica se completa entera cada vez que la caja grande da una vuelta.',['(',ar(0),'× 2',')',ar(90),'× 3']]},
 {id:'p12',g:['sssss','saaas','saaas','ccccc','vvvvv','vvvvv'],st:[0,0],q:'Pinta toda la pantalla, ida y vuelta',p:[0,1,2],m:[R([R(s(1)),...s(1),R(s(1)),...s(1)])],a:[0,1,2,1],c:[3,4,4],w:'¡Pantalla reparada! Así dibuja una pantalla de verdad',h:'4 a la derecha, bajar, 4 a la izquierda, bajar. Todo eso 3 veces.'}]},
 {n:'Red',d:'Decidir con reglas',bg:'#8609fb',fg:'#ffffff',L:[
@@ -291,7 +326,7 @@ for(const l of LV)if(l.g){const w=init(l),m=new Set();let bad=0;w.left.add('no')
  m.delete(l.st.join(','));l.mis=[...m];l.bad=bad}
 function solve(l,v,c){const w=init(l),tr=[];try{for(const e of exec(l,v,c,w)){tr.push(e);if(e.t==='a'){const r=apply(l,w,e.k);if(r.err)return{tr};if(r.done)return{ok:1,tr}}}}catch(e){if(!(e instanceof Stop))throw e;return{tr}}return{ok:!!l.b&&memOk(l,w),tr}}
 /* ---------- Estado ---------- */
-let st={l:'p1',ok:{},v:{},c:{},seen:{},mute:0},view='map',sel=null,run=0,bad=-1,on=-1,lp={},w=null,txt='',tone='',tok=0,G={};
+let st={l:'p1',ok:{},v:{},c:{},seen:{},mute:0},view='map',sel=null,run=0,bad=-1,on=-1,lp={},w=null,txt='',tone='',er='',tok=0,G={};
 const KEY='pixel-v2',L=()=>LV.find(x=>x.id===st.l)||LV[0],idx=()=>LV.indexOf(L());
 const V=()=>st.v[st.l]??=[...L().fx],C=()=>st.c[st.l]??=[...L().rn];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}},wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -300,7 +335,7 @@ let AC;const beep=(...n)=>{if(st.mute)return;try{AC??=new AudioContext();n.forEa
 /* ---------- Escena ---------- */
 function scene(){const l=L(),m=$('mp'),X=$('bd').clientWidth,H=$('bd').clientHeight;m.className=l.g?'':'net';
  if(l.g){const a=l.g[0].length,h=l.g.length,z=Math.floor(Math.max(18,Math.min(74,X/a,H/(h+.2))));G={z};m.style.cssText=`--s0:${z}px;width:${a*z}px;height:${h*z}px`;
-  m.innerHTML=l.g.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<div class="x${w.left.has(x+','+y)?' mis':''}" id="c${x}_${y}" style="left:${x*z}px;top:${y*z}px;background:var(--${c})"></div>`).join('')).join('')+`<div id="pu"><div>${PIX}</div></div>`;put()}
+  m.innerHTML=l.g.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<div class="x${w.left.has(x+','+y)?' mis':''}" id="c${x}_${y}" style="left:${x*z}px;top:${y*z}px;--cc:var(--${c==='k'?'s':c});background:var(--${c})"></div>`).join('')).join('')+`<div id="pu"><div>${PIX}</div></div>`;put()}
  else if(l.n){const bs=[4,6,5].filter(k=>[...l.n].some(p=>l.to[p]===k)||l.p.includes(k)),y0=46,h=H-y0,z=Math.floor(Math.max(28,Math.min(70,X/9,h/3))),b=Math.min(z*1.25,h/bs.length-8);
   G={z,cy:y0+h/2-z*.25,px:X*.56,bx:X-b-10,by:i=>y0+h*(i+.5)/bs.length-b/2,bs,b};m.style.cssText=`--s0:${z}px`;
   const kinds=[...new Set(l.n)];
@@ -314,23 +349,28 @@ function line(){const n=L().n.length,gap=Math.min(G.z*1.12,(G.px-G.z*.3)/Math.ma
 function put(c){const p=$('pu');if(L().g){p.style.left=w.x*G.z+'px';p.style.top=w.y*G.z+'px'}p.className='';if(c){void p.offsetWidth;p.className=c}}
 function party(){const m=$('sc'),c=['#f8c751','#ef5b41','#f633ef','#5cc8ff','#fff'];for(let i=0;i<34;i++){const e=document.createElement('div'),a=i/34*6.28,r=120+i*37%170;e.className='cf';e.style.cssText=`left:50%;top:52%;background:${c[i%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;m.append(e);setTimeout(()=>e.remove(),1200)}}
 /* ---------- Panel ---------- */
+// Los pasos van numerados; las reglas de Red no, porque no se leen en orden.
+const num=i=>!L().n||L().id==='r1'?i+1:0;
+const HAND='<i class="hand"><svg viewBox="0 0 40 40"><path d="M13 20V6a3.500 3.500 0 0 1 7 0v10l11 3c3 1 4 3 3.500 6L32 36H17L7 25c-2-3 1-6 4-4z" fill="#fff" stroke="#00093c" stroke-width="2.500" stroke-linejoin="round"/></svg></i>';
+const guia=()=>{const l=L();if(l.id!=='p1'||st.ok.p1||run)return'';const k=V().filter(x=>x==null).length;return k===3?'Toca esta flecha: es una instrucción para Pixel':k?`¡Bien! Cada toque agrega una instrucción. ${k===1?'Falta 1':'Faltan '+k}`:'Listas las tres. Ahora aprieta ¡Vamos!'};
+const info=()=>{const l=L(),g=guia(),any=V().some((x,i)=>x!=null&&l.fx[i]==null);$('inf').innerHTML=tone==='no'?`<span class="no">${er}</span>`:g?`<span class="gu">${g}</span>`:`<b>${l.n&&l.id!=='r1'?'Tu regla':'Tus instrucciones'}</b>${any&&!run?'<span>¿Te equivocaste? Toca una para sacarla</span>':''}`};
 const AR='<span aria-hidden="true">→</span>';
-const slot=i=>{const v=V()[i],q=L().k[i]==='q',fx=L().fx[i]!=null;return`<button class="sl${q?' q':''}${v!=null?' f':''}${fx?' fx':''}${!run&&next()===i?' nx':''}${on===i?' on':''}${bad===i?' bad':''}" data-s="${i}" ${fx?'aria-disabled="true"':''} aria-label="${v!=null?K[v].n+(fx?', fijo':', tocar para sacar'):q?'Falta la pregunta':'Espacio vacío'}">${v!=null?K[v].ic:q?'¿?':''}</button>`};
+const slot=i=>{const v=V()[i],q=L().k[i]==='q',fx=L().fx[i]!=null;return`<button class="sl${q?' q':''}${v!=null?' f':''}${fx?' fx':''}${!run&&next()===i?' nx':''}${on===i?' on':''}${bad===i?' bad':''}" data-s="${i}" ${fx?'aria-disabled="true"':''} aria-label="${num(i)?'Instrucción '+num(i)+': ':''}${v!=null?K[v].n+(fx?', fijo':', tocar para sacar'):q?'Falta la pregunta':'vacía'}">${num(i)?`<small>${num(i)}</small>`:''}${v!=null?K[v].ic:q?'¿?':''}</button>`};
 const nodes=x=>x.map(n=>n.t==='s'?slot(n.i):n.t==='c'?`<div class="if">${n.q.map((q,j)=>`<span>Si ${q==='?'?slot(n.qi[j]):`<i>${Q[q].ic}</i>`} ${AR} ${slot(n.o[j])}</span>`).join('')}<span>Si no ${AR} ${slot(n.o[n.q.length])}</span></div>`:
  n.t==='w'?`<div class="bx"><span>Mientras ${n.w}</span>${nodes(n.k)}</div>`:
  `<div class="bx">${nodes(n.k)}${lp[n.r]?`<span class="nn li">${lp[n.r]} de ${n.fix?n.n:C()[n.r]}</span>`:`<span class="nn">${n.fix?`× ${n.n}`:`<button data-r="${n.r}" data-d="-1" aria-label="Menos veces">−</button>× ${C()[n.r]}<button data-r="${n.r}" data-d="1" aria-label="Más veces">+</button>`}</span>`}</div>`).join('');
 function ui(){const l=L(),v=V(),full=!v.includes(null),nx=next();
  $('ti').textContent=`${W[l.wi].n} ${l.j+1} de ${W[l.wi].L.length}`;
- $('say').innerHTML=`<span class="${tone}">${txt||l.q}</span>`;
- $('pr').innerHTML=nodes(l.m)+[[l.z,ST],[l.z2,LU]].map(([z,ic])=>z?`<div class="bx pz"><i>${ic}</i>= ${nodes(z)}</div>`:'').join('');
- $('pal').innerHTML=l.p.map(k=>`<button class="ky${k>3?' t':''}${l.j===0&&!run&&!full&&l.a[nx]===k?' tap':''}" data-k="${k}" aria-label="${K[k].n}">${K[k].ic}${k>3?K[k].n:''}</button>`).join('')+`<button id="go" class="${full&&!run&&!tone?'tap':''}">${run?'Parar':'¡Vamos!'}</button>`;
+ $('say').innerHTML=`<span class="${tone==='th'?'th':''}">${txt||l.q}</span>`;
+ info();const gd=!!guia();$('pr').innerHTML=nodes(l.m)+[[l.z,ST],[l.z2,LU]].map(([z,ic])=>z?`<div class="bx pz"><i>${ic}</i>= ${nodes(z)}</div>`:'').join('');
+ $('pal').innerHTML=l.p.map(k=>`<button class="ky${k>3?' t':''}${l.j===0&&!run&&!full&&l.a[nx]===k?' tap':''}" data-k="${k}" aria-label="${K[k].n}">${K[k].ic}${k>3?K[k].n:''}${gd&&!full?HAND:''}</button>`).join('')+`<button id="go" class="${full&&!run&&!tone?'tap':''}">${run?'Parar':'¡Vamos!'}${gd&&full?HAND:''}</button>`;
  $('bs').innerHTML=I(`<path d="M5 15h8l10-8v26l-10-8H5z" fill="${N}"/>${st.mute?`<path d="M28 15l9 10M37 15l-9 10" stroke="${N}" stroke-width="4" stroke-linecap="round"/>`:`<path d="M28 14q5 6 0 12M33 10q9 10 0 20" fill="none" stroke="${N}" stroke-width="3.500" stroke-linecap="round"/>`}`);$('bs').ariaPressed=!st.mute}
 /* ---------- Ejecutar ---------- */
 async function go(){
  const me=++tok,l=L(),v=V(),c=C();sel=null;bad=-1;tone='';txt='';lp={};w=init(l);
  if(l.k.some((k,i)=>k==='q'&&v[i]==null))return fail('Primero elige la pregunta');
- if(l.k.every((_,i)=>v[i]==null||l.fx[i]!=null))return fail('Toca una tecla primero');
- run=1;scene();ui();await wait(250);let end='',done=false,n=0;
+ if(l.k.every((_,i)=>v[i]==null||l.fx[i]!=null))return fail(l.p[0]<4?'Primero agrega una instrucción: toca una flecha':'Primero agrega una instrucción: toca una tecla');
+ run=1;scene();ui();await wait(250);let end='',done=false,n=0,idle=-1;
  try{for(const e of exec(l,v,c,w)){if(me!==tok)return;
   if(e.t==='r'){lp[e.r]=e.j;ui();continue}
   if(e.t==='q'){txt=e.txt;tone='th';on=-1;ui();await wait(n<4?900:380);continue}
@@ -338,8 +378,8 @@ async function go(){
   if(e.t==='call'){beep(520,660);await wait(300);continue}
   n++;
   if(l.g){const r=apply(l,w,e.k);put('hop');beep(r.err?140:330+n*18%400);await wait(300);if(me!==tok)return;
-   if(r.err){const d=document.createElement('div');d.className='x smu';d.style.cssText=`left:${w.x*G.z}px;top:${w.y*G.z}px`;$('mp').prepend(d);put('sad');bad=e.i;end=r.err;await wait(900);break}
-   if(r.n)$('c'+w.x+'_'+w.y).className='x pop';await wait(80);if(r.done){done=true;break}}
+   if(r.err){const d=document.createElement('div');d.className='x smu';d.style.cssText=`left:${w.x*G.z}px;top:${w.y*G.z}px`;$('mp').prepend(d);put('sad');bad=e.i;end=`Con la instrucción ${e.i+1}, Pixel se salió del dibujo`;await wait(900);break}
+   if(!r.n&&!r.err&&idle<0)idle=e.i;if(r.n)$('c'+w.x+'_'+w.y).className='x pop';await wait(80);if(r.done){done=true;break}}
   else if(l.n){const p=$('p'+w.q),b=$('b'+e.k),r=apply(l,w,e.k);put('hop');beep(440);
    p.style.left=G.bx+(G.b-G.z)/2+'px';p.style.top=G.by(G.bs.indexOf(e.k))+'px';p.style.scale='.45';await wait(330);if(me!==tok)return;p.style.opacity=0;
    if(r.err){beep(180,130);b.classList.add('bad');put('sad');bad=e.i;end=r.err;await wait(900);break}
@@ -351,32 +391,37 @@ async function go(){
  }}catch(e){if(!(e instanceof Stop))throw e;end=e.message;put('sad');await wait(700)}
  if(me!==tok)return;on=-1;run=0;lp={};
  if(!end&&l.b)done=memOk(l,w);
- if(done){st.ok[l.id]=1;save();put('yay');beep(523,659,784,1047);party();if(l.g)$('mp').classList.add('beat');txt='¡Reparado!';tone='';ui();await wait(1200);if(me===tok)win();return}
- if(!end){put('sad');beep(220,180);if(v.includes(null))end='Falta llenar un espacio';
-  else if(l.g){const r=w.left.size;end=r===1?'Falta 1 pixel':`Faltan ${r} pixeles`}
+ if(done){st.ok[l.id]=1;save();put('yay');beep(523,659,784,1047);party();if(l.g)$('mp').classList.add('beat');txt='¡Reparado!';tone='';ui();win();return}
+ if(!end){put('sad');beep(220,180);const nu0=v.map((x,i)=>x==null?i:-1).filter(i=>i>=0),lib=l.rn.length&&JSON.stringify(C())!==JSON.stringify(l.sc);
+  if(nu0.length)end=!num(0)?'Te falta completar la regla':nu0.length===1?`Te falta la instrucción ${nu0[0]+1}`:`Te faltan ${nu0.length} instrucciones: ${nu0.map(i=>'la '+(i+1)).join(', ').replace(/, (la \d+)$/,' y $1')}`;
+  else if(l.g){const r=w.left.size;end=(r===1?'Falta 1 pixel por pintar. ':`Faltan ${r} pixeles por pintar. `)+(lib?'¿Cuántas veces hay que repetir?':idle>=0?`Revisa la instrucción ${idle+1}: no pintó nada nuevo`:'Revisa el orden');if(!lib&&idle>=0)bad=idle}
   else if(l.n)end=`Quedaron ${l.n.length-w.q} sin revisar`;
   else{const k=Object.keys(l.o).find(x=>w.b[x]!==l.o[x]);end=`${k} quedó en ${w.b[k]} y debía ser ${l.o[k]}`}
   await wait(900)}
  if(me===tok)fail(end)}
-function fail(t){run=0;on=-1;lp={};txt=t;tone='no';w=init(L());scene();ui()}
+function fail(t){run=0;on=-1;lp={};txt='';er=t;tone='no';w=init(L());scene();ui()}
 function win(){const i=idx(),l=L(),lastW=l.j===W[l.wi].L.length-1,end=i===LV.length-1;
- $('wn').innerHTML=`<b>${l.w}</b><div class="row"><button class="big" id="nx">${end?'Volver al mapa':lastW?'Ir a '+W[l.wi+1].n:'Siguiente'}</button><button class="alt" id="wc">&lt;/&gt; Ver mi código</button></div>`;$('wn').hidden=false;$('nx').focus({preventScroll:true})}
+ $('wn').innerHTML=`<b>${l.w}</b><div class="row"><button class="big" id="nx">${end?'Volver al mapa':lastW?'Ir a '+W[l.wi+1].n:'Siguiente'}</button><button class="alt" id="wc">&lt;/&gt; Ver mi código</button></div>`;$('wn').hidden=false;$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})}
 function level(id){tok++;run=0;on=bad=-1;sel=null;txt='';tone='';lp={};$('wn').hidden=true;st.l=id;view='game';$('map').hidden=true;$('game').hidden=false;w=init(L());ui();scene();scrollTo(0,0);
- if(L().in&&!st.seen[id]){st.seen[id]=1;intro()}save()}
+ if(L().in&&id!=='p1'&&!st.seen[id]){st.seen[id]=1;intro()}save()}
 function reset(){if(run||tone||bad>=0){tok++;run=0;on=bad=-1;tone='';txt='';lp={};w=init(L());scene()}}
 // Un nivel se abre al resolver el anterior. Con #todos en la dirección se abren todos, para revisar.
 const open=l=>{const i=LV.indexOf(l);return i===0||!!st.ok[l.id]||!!st.ok[LV[i-1].id]||location.hash==='#todos'};
 function mapa(){tok++;run=0;view='map';$('game').hidden=true;$('map').hidden=false;const nx=LV.find(l=>!st.ok[l.id])||LV[0],n=LV.filter(l=>st.ok[l.id]).length;
  $('play').textContent=n===0?'Jugar':n===LV.length?'Jugar de nuevo':'Continuar';$('play').dataset.l=nx.id;
- $('wd').innerHTML=W.map(x=>`<div class="wo" style="--bgc:${x.bg};--fg:${x.fg}"><h2>${x.n}<span>${x.L.filter(l=>st.ok[l.id]).length} de ${x.L.length}</span></h2><p>${open(x.L[0])||x.L.some(open)?x.d:`Termina ${W[W.indexOf(x)-1].n} para abrir este mundo`}</p><div>${x.L.map((l,j)=>`<button data-l="${l.id}" class="${st.ok[l.id]?'ok':''}${l===nx?' nxt':''}" ${open(l)?'':'disabled'} aria-label="${x.n} ${j+1}${st.ok[l.id]?', resuelto':open(l)?'':', bloqueado'}">${open(l)?j+1:I(lock(10,8,1))}</button>`).join('')}</div></div>`).join('');scrollTo(0,0)}
+ $('wd').innerHTML=W.map(x=>`<div class="wo${x.L.some(open)?' op1':''}" style="--bgc:${x.bg};--fg:${x.fg}"><h2>${x.n}<span>${x.L.filter(l=>st.ok[l.id]).length} de ${x.L.length}</span></h2><p>${open(x.L[0])||x.L.some(open)?x.d:`Termina ${W[W.indexOf(x)-1].n} para abrir este mundo`}</p>${x.L.some(open)?`<div>${x.L.map((l,j)=>`<button data-l="${l.id}" class="${st.ok[l.id]?'ok':''}${l===nx?' nxt':''}" ${open(l)?'':'disabled'} aria-label="${x.n} ${j+1}${st.ok[l.id]?', resuelto':open(l)?'':', bloqueado'}">${open(l)?j+1:I(lock(10,8,1))}</button>`).join('')}</div>`:''}</div>`).join('');scrollTo(0,0)}
 /* ---------- Ventanas ---------- */
 let back=null,play=0;
 function modal(h){back=document.activeElement;$('md').innerHTML=h;$('md').hidden=false;$('md').querySelector('.big,.x0')?.focus({preventScroll:true})}
 function shut(){play++;$('md').hidden=true;$('md').innerHTML='';back?.focus?.({preventScroll:true})}
 const vis=a=>`<div class="vis">${a.map(x=>x==='#px'?`<i>${PIX}</i>`:x[0]==='<'&&x.startsWith('<svg')?`<i>${x}</i>`:x==='|'?'<b style="flex-basis:100%"></b>':x.startsWith('<span')?x:`<b>${x.replace('<','&lt;')}</b>`).join('')}</div>`;
 const intro=()=>{const[t,p,v]=L().in;modal(`<div class="card"><div class="px">${PIX}</div><h2>${t}</h2>${vis(v)}<p>${p}</p><button class="big" data-x>Entendido</button></div>`)};
-function help(){let j=idx();while(!LV[j].in)j--;const[t,p,v]=LV[j].in;
- modal(`<div class="card"><div class="px">${PIX}</div><h2>${t}</h2>${vis(v)}<p>${p}</p><p class="hint"><b>Pista:</b> ${L().h}</p><div class="row"><button class="big" data-x>Seguir</button><button class="alt" id="one">Pon una por mí</button></div></div>`)}
+function dib(l){
+ if(l.n){const ks=[...new Set(l.n)];return[4,6,5].filter(k=>ks.some(p=>l.to[p]===k)).flatMap((k,i)=>[...(i?['|']:[]),...ks.filter(p=>l.to[p]===k).map(p=>PK[p]),'→',K[k].ic])}
+ if(l.b)return Object.keys(l.o).flatMap((k,i)=>[...(i?['|']:[]),op(k),'= '+l.b[k],'→',op(k),'= '+l.o[k]]);
+ const a=l.a.filter((x,i)=>l.fx[i]==null&&x<4);return['Empieza así:',...a.slice(0,a.length>2?2:1).map(k=>K[k].ic),'…']}
+function help(){const l=L(),n=l.in;
+ modal(`<div class="card"><div class="px">${PIX}</div><h2>${n?n[0]:'Ayuda de este nivel'}</h2>${vis(n?n[2]:dib(l))}${n?`<p>${n[1]}</p>`:''}<p class="hint"><b>Pista:</b> ${l.h}</p><div class="row"><button class="big" data-x>Seguir</button><button class="alt" id="one">Pon una por mí</button></div></div>`)}
 function one(){const l=L(),v=V(),c=C();reset();let i=v.findIndex((x,j)=>x!==l.a[j]);if(i>=0)v[i]=l.a[i];else{const r=c.findIndex((x,j)=>x!==l.sc[j]);if(r>=0)c[r]=l.sc[r]}sel=null;save();shut();ui()}
 function lines(){const l=L(),v=V(),o=[],P=(d,key,h,t)=>o.push({d,key,h,t});
  const act=(i,d)=>{const k=v[i];k==null?P(d,'s'+i,'<i class="cm">// espacio vacío</i>','Aquí falta una orden'):P(d,'s'+i,K[k].js,K[k].w)};
@@ -402,6 +447,7 @@ $('wn').onclick=e=>{if(e.target.id==='nx'){const n=LV[idx()+1];n?level(n.id):map
 $('md').onclick=e=>{const t=e.target;if(t===$('md')||t.closest('[data-x]'))shut();else if(t.id==='one')one();else if(t.id==='cr')trace();
  else if(t.id==='cp'){const s=lines().map(x=>{const d=document.createElement('div');d.innerHTML=x.h;return'  '.repeat(x.d)+d.textContent}).join('\n');navigator.clipboard?.writeText(s).then(()=>t.textContent='Copiado',()=>t.textContent='No se pudo')}};
 addEventListener('keydown',e=>{if($('md').hidden)return;if(e.key==='Escape')shut();if(e.key==='Tab'){const b=[...$('md').querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus()}});
+$('sc').onclick=()=>{if(run||!L().g||!$('wn').hidden)return;er='El dibujo se pinta solo cuando Pixel avanza. Usa las flechas de abajo';tone='no';ui()};
 $('pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s&&L().fx[+b.dataset.s]!=null)return;reset();
  if(b.dataset.s){const i=+b.dataset.s;V()[i]=null;sel=i;beep(260)}else{const r=+b.dataset.r;C()[r]=Math.max(1,Math.min(9,C()[r]+ +b.dataset.d));beep(300+C()[r]*40)}save();ui()};
@@ -413,7 +459,7 @@ $('pal').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 addEventListener('hashchange',()=>{if(view==='map')mapa()});
 addEventListener('resize',()=>{if(view==='game'&&!run)scene()});
 /* ---------- Arranque ---------- */
-const boot=d=>{$('hp').innerHTML=PIX;
+const boot=d=>{$('hp').innerHTML=PIX;$('ho').innerHTML=[.6,1.6,2.6].map(d=>`<i style="--t:${d}s">${K[0].ic}</i>`).join('');
  try{const x=d?.st||JSON.parse(localStorage.getItem(KEY));if(x)st={...st,...x};
   else{const o=JSON.parse(localStorage.getItem('pixel-v1'));if(o)['p1','p2','p4','p5','r1','r4','r6','r8'].forEach((id,i)=>{if(o.ok?.[i])st.ok[id]=1})}}catch{}
  for(const l of LV){if(st.v[l.id]?.length!==l.k.length)delete st.v[l.id];if(st.c[l.id]?.length!==l.rn.length)delete st.c[l.id]}

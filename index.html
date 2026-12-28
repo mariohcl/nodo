@@ -327,7 +327,7 @@ for(const l of LV)if(l.g){const w=init(l),m=new Set();let bad=0;w.left.add('no')
  m.delete(l.st.join(','));l.mis=[...m];l.bad=bad}
 function solve(l,v,c){const w=init(l),tr=[];try{for(const e of exec(l,v,c,w)){tr.push(e);if(e.t==='a'){const r=apply(l,w,e.k);if(r.err)return{tr};if(r.done)return{ok:1,tr}}}}catch(e){if(!(e instanceof Stop))throw e;return{tr}}return{ok:!!l.b&&memOk(l,w),tr}}
 /* ---------- Estado ---------- */
-let st={l:'p1',ok:{},v:{},c:{},seen:{},mute:0},view='map',sel=null,run=0,bad=-1,on=-1,lp={},w=null,txt='',tone='',er='',tok=0,G={};
+let st={l:'p1',ok:{},v:{},c:{},seen:{},mute:0},view='map',sel=null,run=0,bad=-1,on=-1,lp={},w=null,txt='',tone='',er='',probo=0,tok=0,G={};
 const KEY='pixel-v2',L=()=>LV.find(x=>x.id===st.l)||LV[0],idx=()=>LV.indexOf(L());
 const V=()=>st.v[st.l]??=[...L().fx],C=()=>st.c[st.l]??=[...L().rn];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}},wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -354,7 +354,8 @@ function party(){const m=$('sc'),c=['#f8c751','#ef5b41','#f633ef','#5cc8ff','#ff
 const num=i=>!L().n||L().id==='r1'?i+1:0;
 const HAND='<i class="hand"><svg viewBox="0 0 40 40"><path d="M13 20V6a3.500 3.500 0 0 1 7 0v10l11 3c3 1 4 3 3.500 6L32 36H17L7 25c-2-3 1-6 4-4z" fill="#fff" stroke="#00093c" stroke-width="2.500" stroke-linejoin="round"/></svg></i>';
 const guia=()=>{const l=L();if(l.id!=='p1'||st.ok.p1||run)return'';const k=V().filter(x=>x==null).length;return k===3?'Toca esta flecha: es una instrucción para Pixel':k?`¡Bien! Cada toque agrega una instrucción. ${k===1?'Falta 1':'Faltan '+k}`:'Listas las tres. Ahora aprieta ¡Vamos!'};
-const info=()=>{const l=L(),g=guia(),any=V().some((x,i)=>x!=null&&l.fx[i]==null);$('inf').innerHTML=tone==='no'?`<span class="no">${er}</span>`:g?`<span class="gu">${g}</span>`:`<b>${l.n&&l.id!=='r1'?'Tu regla':'Tus instrucciones'}</b>${any&&!run?'<span>¿Te equivocaste? Toca una para sacarla</span>':''}`};
+// Cómo corregir se explica solo tras un intento fallido con todo puesto: antes, suena a que ya hay un error.
+const info=()=>{const l=L(),g=guia(),fix=probo&&!V().includes(null);$('inf').innerHTML=tone==='no'?`<span class="no">${er}</span>${fix?'<span>Para cambiar una instrucción, tócala</span>':''}`:g?`<span class="gu">${g}</span>`:`<b>${l.n&&l.id!=='r1'?'Tu regla':'Tus instrucciones'}</b>`};
 const AR='<span aria-hidden="true">→</span>';
 const slot=i=>{const v=V()[i],q=L().k[i]==='q',fx=L().fx[i]!=null;return`<button class="sl${q?' q':''}${v!=null?' f':''}${fx?' fx':''}${!run&&next()===i?' nx':''}${on===i?' on':''}${bad===i?' bad':''}" data-s="${i}" ${fx?'aria-disabled="true"':''} aria-label="${num(i)?'Instrucción '+num(i)+': ':''}${v!=null?K[v].n+(fx?', fijo':', tocar para sacar'):q?'Falta la pregunta':'vacía'}">${num(i)?`<small>${num(i)}</small>`:''}${v!=null?K[v].ic:q?'¿?':''}</button>`};
 const nodes=x=>x.map(n=>n.t==='s'?slot(n.i):n.t==='c'?`<div class="if">${n.q.map((q,j)=>`<span>Si ${q==='?'?slot(n.qi[j]):`<i>${Q[q].ic}</i>`} ${AR} ${slot(n.o[j])}</span>`).join('')}<span>Si no ${AR} ${slot(n.o[n.q.length])}</span></div>`:
@@ -371,7 +372,7 @@ async function go(){
  const me=++tok,l=L(),v=V(),c=C();sel=null;bad=-1;tone='';txt='';lp={};w=init(l);
  if(l.k.some((k,i)=>k==='q'&&v[i]==null))return fail('Primero elige la pregunta');
  if(l.k.every((_,i)=>v[i]==null||l.fx[i]!=null))return fail(l.p[0]<4?'Primero agrega una instrucción: toca una flecha':'Primero agrega una instrucción: toca una tecla');
- run=1;scene();ui();await wait(250);let end='',done=false,n=0,idle=-1;
+ run=1;probo=1;scene();ui();await wait(250);let end='',done=false,n=0,idle=-1;
  try{for(const e of exec(l,v,c,w)){if(me!==tok)return;
   if(e.t==='r'){lp[e.r]=e.j;ui();continue}
   if(e.t==='q'){txt=e.txt;tone='th';on=-1;ui();await wait(n<4?900:380);continue}
@@ -403,9 +404,9 @@ async function go(){
 function fail(t){run=0;on=-1;lp={};txt='';er=t;tone='no';w=init(L());scene();ui()}
 function win(){const i=idx(),l=L(),lastW=l.j===W[l.wi].L.length-1,end=i===LV.length-1;
  $('wn').innerHTML=`<b>${l.w}</b><div class="row"><button class="big" id="nx">${end?'Volver al mapa':lastW?'Ir a '+W[l.wi+1].n:'Siguiente'}</button><button class="alt" id="wc">&lt;/&gt; Ver mi código</button></div>`;$('wn').hidden=false;$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})}
-function level(id){tok++;run=0;on=bad=-1;sel=null;txt='';tone='';lp={};$('wn').hidden=true;st.l=id;view='game';$('map').hidden=true;$('game').hidden=false;w=init(L());ui();scene();scrollTo(0,0);
+function level(id){tok++;probo=0;run=0;on=bad=-1;sel=null;txt='';tone='';lp={};$('wn').hidden=true;st.l=id;view='game';$('map').hidden=true;$('game').hidden=false;w=init(L());ui();scene();scrollTo(0,0);
  if(L().in&&id!=='p1'&&!st.seen[id]){st.seen[id]=1;intro()}save()}
-function reset(){if(run||tone||bad>=0){tok++;run=0;on=bad=-1;tone='';txt='';lp={};w=init(L());scene()}}
+function reset(){probo=0;if(run||tone||bad>=0){tok++;run=0;on=bad=-1;tone='';txt='';lp={};w=init(L());scene()}}
 // Un nivel se abre al resolver el anterior. Con #todos en la dirección se abren todos, para revisar.
 const open=l=>{const i=LV.indexOf(l);return i===0||!!st.ok[l.id]||!!st.ok[LV[i-1].id]||location.hash==='#todos'};
 function mapa(){tok++;run=0;view='map';$('game').hidden=true;$('map').hidden=false;const nx=LV.find(l=>!st.ok[l.id])||LV[0],n=LV.filter(l=>st.ok[l.id]).length;
@@ -448,7 +449,7 @@ $('wn').onclick=e=>{if(e.target.id==='nx'){const n=LV[idx()+1];n?level(n.id):map
 $('md').onclick=e=>{const t=e.target;if(t===$('md')||t.closest('[data-x]'))shut();else if(t.id==='one')one();else if(t.id==='cr')trace();
  else if(t.id==='cp'){const s=lines().map(x=>{const d=document.createElement('div');d.innerHTML=x.h;return'  '.repeat(x.d)+d.textContent}).join('\n');navigator.clipboard?.writeText(s).then(()=>t.textContent='Copiado',()=>t.textContent='No se pudo')}};
 addEventListener('keydown',e=>{if($('md').hidden)return;if(e.key==='Escape')shut();if(e.key==='Tab'){const b=[...$('md').querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus()}});
-$('sc').onclick=()=>{if(run||!L().g||!$('wn').hidden)return;er='El dibujo se pinta solo cuando Pixel avanza. Usa las flechas de abajo';tone='no';ui()};
+$('sc').onclick=()=>{if(run||!L().g||!$('wn').hidden)return;probo=0;er='El dibujo se pinta solo cuando Pixel avanza. Usa las flechas de abajo';tone='no';ui()};
 $('pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s&&L().fx[+b.dataset.s]!=null)return;reset();
  if(b.dataset.s){const i=+b.dataset.s;V()[i]=null;sel=i;beep(260)}else{const r=+b.dataset.r;C()[r]=Math.max(1,Math.min(9,C()[r]+ +b.dataset.d));beep(300+C()[r]*40)}save();ui()};

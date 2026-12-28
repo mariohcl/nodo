@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="Juego en español para aprender a programar desde cero, con 40 niveles en cuatro mundos que se van desbloqueando y 40 desafíos sin ayuda. Pixel, un cuadradito con ojos, repara un computador: en Pantalla pinta pixeles (pasos y bucles), en Red separa correos de virus (condicionales), en Memoria maneja cajas con números (variables) y en Procesador arma piezas (funciones y recursión). Muestra cada solución en JavaScript explicada línea por línea. Coding puzzle con teclas grandes, monitor coral y fondo ámbar.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=JetBrains+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="base.css">
 <style>
 :root{color-scheme:light;--ink:#00093c;--cream:#fff6e3;--a:#f8c751;--c:#ef5b41;--m:#f633ef;--v:#8609fb;--b:#fff6e3;--k:#3b4aa0;--s:#5cc8ff;--g:#4fd18b;--go:#8609fb}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +56,8 @@ h1,h2,p{margin:0}
 @keyframes d2{0%{transform:none}3%,10%{transform:translateY(-6px);background:#f8c751}16%,100%{transform:none}}
 @keyframes dp{0%,12%{transform:none}20%,32%{transform:translateX(100%)}40%,52%{transform:translateX(200%)}60%,92%{transform:translateX(300%);opacity:1}96%{transform:translateX(300%);opacity:0}97%{transform:none;opacity:0}100%{transform:none;opacity:1}}
 #pcm{text-align:center}#pcm svg{max-width:350px;height:auto;margin:auto}#pcm p{font-size:18px;margin:4px auto 0}
-#ft{text-align:center;padding-top:26px}#ft a{color:inherit;display:inline-block;padding:10px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.acc .alt{min-height:58px}@media(max-width:720px){.acc{justify-content:center}}
+#ft{text-align:center;padding-top:30px;font-size:16px}#ft a{color:inherit;display:inline-block;padding:9px 10px}#ft p{margin:0}
 @media(max-width:720px){#hero{grid-template-columns:minmax(0,1fr);text-align:center}#hero p{margin-inline:auto}#dm{width:100%;max-width:380px;margin:auto}}
 #wd{display:flex;flex-wrap:wrap;gap:16px}.wo{flex:1 1 290px}.wo.op1{flex-basis:100%}
 .wo{border-radius:24px;padding:16px 18px 20px;background:var(--bgc);color:var(--fg)}
@@ -69,7 +70,7 @@ h1,h2,p{margin:0}
 .wo button:disabled{background:#fff6e34d;box-shadow:none;cursor:default;display:grid;place-items:center}.wo button:disabled svg{width:22px;height:22px;opacity:.75}
 .wo .nxt{outline:4px solid #fff;animation:bk 1.1s infinite}
 </style>
-<section id="map"><div id="hero"><div><h1>Pixel repara el computador</h1><p>Aprende a programar jugando. Dale instrucciones a Pixel, aprieta ¡Vamos! y mira qué pasa.</p><button class="big" id="play">Jugar</button><small>40 niveles, desde cero. Sin crear cuenta.</small></div><div id="dm" aria-hidden="true"><div><div class="tr"><i></i><i style="--t:f1"></i><i style="--t:f2"></i><i style="--t:f3"></i><u id="hp"></u></div><div class="or" id="ho"></div></div></div><div id="pcm" hidden></div></div><div id="wd"></div><p id="ft"><a href="https://nodopixel.cl">Hecho por NodoPixel</a></p></section>
+<section id="map"><div id="hero"><div><h1>Pixel repara el computador</h1><p>Aprende a programar jugando. Dale instrucciones a Pixel, aprieta ¡Vamos! y mira qué pasa.</p><div class="acc"><button class="big" id="play">Jugar</button><button class="alt cl" id="co">Conceptos</button><button class="alt cl" id="sh">Compartir</button></div><small>40 niveles, desde cero. Sin crear cuenta.</small></div><div id="dm" aria-hidden="true"><div><div class="tr"><i></i><i style="--t:f1"></i><i style="--t:f2"></i><i style="--t:f3"></i><u id="hp"></u></div><div class="or" id="ho"></div></div></div><div id="pcm" hidden></div></div><div id="wd"></div><footer id="ft"><nav aria-label="Información"><a href="acerca.html">Acerca de</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos y condiciones</a></nav><p>© 2026 NodoPixel <a href="acerca.html#creditos">Créditos</a></p><p><a href="https://nodopixel.cl" target="_blank" rel="noopener">Hecho por NodoPixel</a></p></footer></section>
 <style>
 #game{flex:1;display:flex;flex-direction:column;overflow:clip}
 #bar{display:flex;gap:8px;align-items:center;width:100%;max-width:900px;margin:0 auto;padding:10px 12px 8px}
@@ -169,7 +170,9 @@ h1,h2,p{margin:0}
 .hint{background:#ffe3a1;border-radius:16px;padding:10px 16px}
 #md{overflow-x:clip}.fin{max-width:600px;gap:10px;padding-top:16px}.fin h2{font-size:clamp(28px,5vw,38px)}.pcf{width:min(330px,76%)}.pcf svg{height:auto}
 .nu{animation:nu 1.1s;transform-box:fill-box;transform-origin:center}@keyframes nu{0%{transform:scale(.6);filter:brightness(3)}35%{transform:scale(1.25);filter:brightness(1.8)}100%{transform:none;filter:none}}
-.ya{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center}.ya b{flex-basis:100%}.ya span{background:var(--a);border-radius:10px;padding:5px 12px;font-size:17px;font-weight:800}
+.ya{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center}.ya b{flex-basis:100%}.ya span,.ya button{background:var(--a);border-radius:10px;padding:5px 12px;font-size:17px;font-weight:800;min-height:40px}.ya button[aria-current]{background:var(--v);color:#fff}
+.con{max-width:680px;gap:12px}.con .ya button{font-size:16px;padding:5px 11px}.con pre{margin:0;width:100%;background:var(--ink);border-radius:16px;text-align:left;overflow-x:auto;padding:14px 18px;font:600 15px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#e8ecff}pre i{font-style:normal}pre .kw{background:none;color:#ff7af9}pre .fn{color:#ffd76b}pre .nu{color:#7de3ff;animation:none}
+.tx{min-height:44px;padding:0 12px;font-weight:800;text-decoration:underline;text-underline-offset:3px}a.alt{display:inline-flex;align-items:center;text-decoration:none}.lin{background:#fff;border-radius:12px;padding:8px 14px;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
 .fin .sg{background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;font-size:17px}
 .ll{position:fixed;top:-20px;width:14px;height:14px;border-radius:3px;z-index:40;pointer-events:none;animation:ll 3s both cubic-bezier(.3,.1,.7,1)}@keyframes ll{to{transform:translate(var(--w),110vh) rotate(var(--r))}}
 @media(prefers-reduced-motion:reduce){.ll{display:none}}
@@ -421,7 +424,7 @@ function pc(on,nw=-1){const [P,R,M,C]=on,c=(o,x)=>o?x:'#8d94b8',g=(i,x)=>`<g cla
  <circle cx="278" cy="205" r="0" fill="#fff"/><rect x="186" y="161" width="24" height="7" rx="3.500" fill="${all?'#7dffb0':'#ffe08a'}"/></svg>`}
 function lluvia(){const c=['#f8c751','#ef5b41','#f633ef','#5cc8ff','#8609fb','#4fd18b'],m=$('md');for(let i=0;i<70;i++){const e=document.createElement('div');e.className='ll';e.style.cssText=`left:${i*61%100}%;background:${c[i%6]};animation-delay:${i*37%900}ms;--r:${i*97%720-360}deg;--w:${i*53%120-60}px`;m.append(e);setTimeout(()=>e.remove(),4200)}}
 async function fiesta(i){const x=W[i],me=tok,on=W.map((_,k)=>listo(k)),all=on.every(Boolean),an=on.map((o,k)=>o&&k!==i);
- modal(`<div class="card fin"><div class="pcf">${pc(an)}</div><h2>${all?'¡Computador reparado!':`¡${x.ok}!`}</h2><p>${all?W[3].f:x.f}</p><div class="ya"><b>${all?'Aprendiste las bases de la programación':'Ya aprendiste'}</b>${(all?W[3]:x).ap.map(a=>`<span>${a}</span>`).join('')}</div>${all||!x.si?'':`<p class="sg">${x.si}</p>`}<div class="row">${all?'<button class="big" data-go="map">Ver mi computador</button>':i<3?`<button class="big" data-go="${W[i+1].L[0].id}">Reparar ${i===2?'el procesador':'la '+W[i+1].n.toLowerCase()}</button>`:'<button class="big" data-go="map">Ir al mapa</button>'}<button class="alt" data-x>Quedarme aquí</button></div></div>`);
+ modal(`<div class="card fin"><div class="pcf">${pc(an)}</div><h2>${all?'¡Computador reparado!':`¡${x.ok}!`}</h2><p>${all?W[3].f:x.f}</p><div class="ya"><b>${all?'Aprendiste las bases de la programación':'Ya aprendiste'}</b>${(all?W[3]:x).ap.map(a=>DEAP[a]?`<button data-co="${DEAP[a]}">${a}</button>`:`<span>${a}</span>`).join('')}</div>${all||!x.si?'':`<p class="sg">${x.si}</p>`}<div class="row">${all?'<button class="big" data-go="map">Ver mi computador</button>':i<3?`<button class="big" data-go="${W[i+1].L[0].id}">Reparar ${i===2?'el procesador':'la '+W[i+1].n.toLowerCase()}</button>`:'<button class="big" data-go="map">Ir al mapa</button>'}<button class="alt" data-x>Quedarme aquí</button></div></div>`);
  lluvia();beep(523,659,784,659,784,1047,1319);await wait(800);const f=$('md').querySelector('.pcf');if(me===tok&&f){f.innerHTML=pc(on,i);beep(784,1047,1568)}}
 /* ---------- Panel ---------- */
 // Los pasos van numerados; las reglas de Red no, porque no se leen en orden.
@@ -492,6 +495,26 @@ function mapa(){tok++;run=0;view='map';$('game').hidden=true;$('map').hidden=fal
  $('play').textContent=n===0?'Jugar':n===LV.length?'Jugar de nuevo':'Continuar';$('play').dataset.l=nx.id;
  const on=W.map((_,k)=>listo(k)),nf=W.find((_,k)=>!on[k]);$('dm').hidden=n>0;$('pcm').hidden=!n;$('pcm').innerHTML=n?pc(on)+`<p>${nf?`Ahora estás reparando: <b>${nf.n}</b>`:'<b>¡Computador reparado!</b>'}</p>`:'';
  $('wd').innerHTML=W.map(x=>`<div class="wo${x.L.some(open)?' op1':''}" style="--bgc:${x.bg};--fg:${x.fg}"><h2>${x.n}<span>${x.L.filter(l=>st.ok[l.id]).length} de ${x.L.length}${x.L.some(l=>st.ok[l.id+'*'])?`<i>${STAR}</i>${x.L.filter(l=>st.ok[l.id+'*']).length}`:''}</span></h2><p>${x.L.every(l=>st.ok[l.id])?x.ok+'. '+x.d:open(x.L[0])||x.L.some(open)?x.d:`Termina ${W[W.indexOf(x)-1].n} para abrir este mundo`}</p>${x.L.some(open)?`<div>${x.L.map((l,j)=>`<button data-l="${l.id}" class="${st.ok[l.id]?'ok':''}${l===nx?' nxt':''}" ${open(l)?'':'disabled'} aria-label="${x.n} ${j+1}${st.ok[l.id]?', resuelto':open(l)?'':', bloqueado'}${st.ok[l.id+'*']?', desafío superado':''}">${open(l)?j+1:I(lock(10,8,1))}${st.ok[l.id+'*']?`<i>${STAR}</i>`:''}</button>`).join('')}</div>`:''}</div>`).join('');scrollTo(0,0)}
+/* ---------- Conceptos: n nombre, q qué es, e en la vida real, v dibujo, j código, l nivel donde aparece ---------- */
+const lj=(d,h)=>'  '.repeat(d)+h,fr=n=>`${kw('for')} (${kw('let')} i = ${nu(0)}; i &lt; ${nu(n)}; i++) {`;
+const CO={
+sec:{n:'Secuencia',q:'Una lista de instrucciones en orden. El computador hace la primera, después la segunda, y así. Si cambias el orden, cambia el resultado.',e:'Una receta: primero bates los huevos y después los echas al sartén. Al revés no resulta.',v:[ar(0),ar(0),ar(90)],j:[f('derecha'),f('derecha'),f('abajo')],l:'p1'},
+buc:{n:'Bucle',q:'Una forma de repetir instrucciones sin escribirlas una y otra vez. Le dices qué repetir y cuántas veces.',e:'Dar diez vueltas a la cancha. No necesitas diez órdenes: basta una y el número.',v:[ar(0),'× 5'],j:[fr(5),lj(1,f('derecha')),'}'],l:'p4'},
+ani:{n:'Bucle anidado',q:'Un bucle dentro de otro. El de adentro se completa entero cada vez que el de afuera da una vuelta.',e:'Un reloj: el minutero da una vuelta completa por cada hora que avanza.',v:['(',ar(0),'× 2',')',ar(90),'× 3'],j:[fr(3),lj(1,fr(2).replaceAll(' i',' j')),lj(2,f('derecha')),lj(1,'}'),lj(1,f('abajo')),'}'],l:'p11'},
+con:{n:'Condición',q:'Una pregunta de sí o no que le permite al programa decidir. Si la respuesta es sí, hace una cosa. Si es no, hace otra.',e:'Si llueve, llevas paraguas. Si no, lo dejas en la casa.',v:['¿',VIR,'?','Sí →',BAS,'No →',TRA],j:[`${kw('if')} (<i class="fn">esVirus</i>()) {`,lj(1,f('basura')),`} ${kw('else')} {`,lj(1,f('bandeja')),'}'],l:'r3'},
+va:{n:'Variable',q:'Una caja con nombre que guarda un valor. Puedes mirar lo que tiene, cambiarlo o copiarlo en otra caja.',e:'El marcador de un partido: siempre se llama igual, pero el número va cambiando.',v:[op('A'),'= 0','→',op('A'),'= 3'],j:[`${kw('let')} A = ${nu(0)};`,`A = A + ${nu(3)};`],l:'m1'},
+acu:{n:'Acumulador',q:'Una variable que va juntando un total de a poco, casi siempre dentro de un bucle.',e:'La cuenta del supermercado: con cada producto que pasa, el total crece.',v:[op('A'),'+ →',op('B'),'× 4'],j:[`${kw('let')} B = ${nu(0)};`,fr(4),lj(1,'B = B + A;'),'}'],l:'m7'},
+mie:{n:'Repetir mientras',q:'Un bucle que no tiene un número fijo de vueltas. Antes de cada una hace una pregunta, y sigue mientras la respuesta sea sí.',e:'Revolver la sopa mientras esté caliente. No sabes cuántas vueltas serán.',v:['¿',op('A'),'< 10 ?','Sí → otra vuelta'],j:[`${kw('while')} (A &lt; ${nu(10)}) {`,lj(1,`A = A + ${nu(3)};`),'}'],l:'m10'},
+fun:{n:'Función',q:'Un grupo de instrucciones con nombre. Lo armas una vez y lo usas cuantas veces quieras. En el juego se llama “pieza”.',e:'Decir “haz la cama”. Son varios pasos, pero basta una frase para pedirlos todos.',v:[ST,'=',ar(0),ar(0),ar(270)],j:[`${kw('function')} <i class="fn">pieza</i>() {`,lj(1,f('derecha')),lj(1,f('derecha')),lj(1,f('arriba')),'}',f('pieza')],l:'c1'},
+rec:{n:'Recursividad',q:'Cuando una función se usa a sí misma. Cada vez resuelve un pedacito y se vuelve a llamar, hasta que ya no queda nada por hacer. Siempre necesita una regla para parar.',e:'Una muñeca rusa: la abres y hay otra igual, más chica, hasta llegar a la última.',v:[ST,'=',ar(0),ar(90),ST],j:[`${kw('function')} <i class="fn">pieza</i>() {`,lj(1,`${kw('if')} (<i class="fn">dibujoListo</i>()) ${kw('return')};`),lj(1,f('derecha')),lj(1,f('abajo')),lj(1,f('pieza')),'}'],l:'c7'}};
+const deNivel=l=>{const i=(l.de||l).id,n=+i.slice(1);return i[0]==='p'?n<4?'sec':n<11?'buc':'ani':i[0]==='r'?n<2?'sec':n<3?'buc':'con':i[0]==='m'?n===10?'mie':n===7||n===9?'acu':'va':n<7?'fun':'rec'};
+const DEAP={'Pasos en orden':'sec','Pasos':'sec','Repetir':'buc','Bucles':'buc','Repetir dentro de repetir':'ani','Si pasa esto…':'con','Si no…':'con','Elegir la pregunta':'con','Condiciones':'con','Variables':'va','Copiar e intercambiar':'va','Acumular':'acu','Repetir mientras…':'mie','Funciones':'fun','Función con bucle':'fun','Recursión':'rec'};
+function conceptos(id='sec'){const c=CO[id],l=LV.find(x=>x.id===c.l),d=document.activeElement?.dataset?.co,prev=back;
+ modal(`<div class="card con"><nav class="ya" aria-label="Conceptos">${Object.entries(CO).map(([k,x])=>`<button data-co="${k}" ${k===id?'aria-current="true"':''}>${x.n}</button>`).join('')}</nav><h2>${c.n}</h2><p>${c.q}</p>${vis(c.v)}<p class="hint"><b>En la vida real:</b> ${c.e}</p><pre>${c.j.join('\n')}</pre><div class="row">${open(l)?`<button class="big" data-go="${l.id}">Practicarlo en ${W[l.wi].n} ${l.j+1}</button>`:`<span>Lo practicas en ${W[l.wi].n} ${l.j+1}</span>`}<button class="alt x0" data-x>Cerrar</button></div></div>`);
+ if(d){back=prev;$('md').querySelector(`[data-co="${id}"]`)?.focus({preventScroll:true})}}
+/* ---------- Compartir ---------- */
+const SITIO='https://mariohcl.github.io/pixel/',TXT='Aprende a programar jugando. Ayuda a Pixel a reparar el computador:';
+function compartir(){modal(`<div class="card"><div class="px">${PIX}</div><h2>Comparte el juego</h2><p class="lin">${SITIO}</p><div class="row"><button class="big" id="cl">Copiar link</button><a class="alt" href="https://wa.me/?text=${encodeURIComponent(TXT+' '+SITIO)}" target="_blank" rel="noopener">WhatsApp</a>${navigator.share?'<button class="alt" id="ns">Más opciones</button>':''}</div><button class="tx" data-x>Cerrar</button></div>`)}
 /* ---------- Ventanas ---------- */
 let back=null,play=0;
 function modal(h){back=document.activeElement;$('md').innerHTML=h;$('md').hidden=false;$('md').querySelector('.big,.x0')?.focus({preventScroll:true})}
@@ -503,7 +526,7 @@ function dib(l){
  if(l.b)return Object.keys(l.o).flatMap((k,i)=>[...(i?['|']:[]),op(k),'= '+l.b[k],'→',op(k),'= '+l.o[k]]);
  const a=l.a.filter((x,i)=>l.fx[i]==null&&x<4);return['Empieza así:',...a.slice(0,a.length>2?2:1).map(k=>K[k].ic),'…']}
 function help(){const l=L(),n=l.in;
- modal(`<div class="card"><div class="px">${PIX}</div><h2>${n?n[0]:'Ayuda de este nivel'}</h2>${vis(n?n[2]:dib(l))}${n?`<p>${n[1]}</p>`:''}<p class="hint"><b>Pista:</b> ${l.h}</p><div class="row"><button class="big" data-x>Seguir</button><button class="alt" id="one">Pon una por mí</button></div></div>`)}
+ modal(`<div class="card"><div class="px">${PIX}</div><h2>${n?n[0]:'Ayuda de este nivel'}</h2>${vis(n?n[2]:dib(l))}${n?`<p>${n[1]}</p>`:''}<p class="hint"><b>Pista:</b> ${l.h}</p><button class="tx" data-co="${deNivel(l)}">¿Qué es ${{sec:'una secuencia',buc:'un bucle',ani:'un bucle anidado',con:'una condición',va:'una variable',acu:'un acumulador',mie:'“repetir mientras”',fun:'una función',rec:'la recursividad'}[deNivel(l)]}?</button><div class="row"><button class="big" data-x>Seguir</button><button class="alt" id="one">Pon una por mí</button></div></div>`)}
 function one(){const l=L(),v=V(),c=C();reset();let i=v.findIndex((x,j)=>x!==l.a[j]);if(i>=0)v[i]=l.a[i];else{const r=c.findIndex((x,j)=>x!==l.sc[j]);if(r>=0)c[r]=l.sc[r]}sel=null;save();shut();ui()}
 function lines(){const l=L(),v=V(),o=[],P=(d,key,h,t)=>o.push({d,key,h,t});
  const act=(i,d)=>{const k=v[i];k==null?P(d,'s'+i,'<i class="cm">// espacio vacío</i>','Aquí falta una orden'):P(d,'s'+i,K[k].js,K[k].w)};
@@ -523,13 +546,14 @@ async function trace(){const me=++play,{tr,ok}=solve(L(),V(),C()),b=$('cr');
   if(e.t==='r')vu=`Vuelta ${e.j} de ${e.T}`;$('cs').textContent=e.t==='q'?e.txt:[vu,e.t==='r'?'':r?.querySelector('p').textContent].filter(Boolean).join(': ');beep(e.t==='r'?240:420);await wait(i<10?620:tr.length>40?160:300)}
  if(me!==play)return;$('md').querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));$('cs').textContent=ok?'Listo. El computador leyó línea por línea, igual que tú.':'Hasta aquí llega. Todavía hay algo que arreglar.'}
 /* ---------- Eventos ---------- */
+$('co').onclick=()=>conceptos();$('sh').onclick=compartir;
 $('map').onclick=e=>{const b=e.target.closest('[data-l]');if(b)level(b.dataset.l)};
 $('bm').onclick=mapa;$('bh').onclick=()=>{reset();ui();help()};$('bc').onclick=()=>{reset();ui();code()};$('bs').onclick=()=>{st.mute=st.mute?0:1;save();ui();beep(600)};
 $('wn').onclick=e=>{if(e.target.id==='nx'){const n=LV[idx()+1];n?level(n.id):mapa()}if(e.target.id==='wc')code();if(e.target.closest('#rp'))otra();const d=e.target.closest('#ds');if(d)level(d.dataset.d)};
 $('inf').onclick=e=>{if(e.target.closest('#rj'))otra();if(e.target.closest('[data-de]'))level(st.l+'*')};
-$('md').onclick=e=>{const t=e.target;if(t===$('md')||t.closest('[data-x]'))shut();else if(t.dataset.go){const g=t.dataset.go;shut();g==='map'?mapa():level(g)}else if(t.id==='one')one();else if(t.id==='cr')trace();
+$('md').onclick=e=>{const t=e.target;if(t===$('md')||t.closest('[data-x]'))shut();else if(t.dataset.co)conceptos(t.dataset.co);else if(t.id==='cl')navigator.clipboard?.writeText(SITIO).then(()=>t.textContent='¡Copiado!',()=>t.textContent='Cópialo de arriba');else if(t.id==='ns')navigator.share({title:'Pixel repara el computador',text:TXT,url:SITIO}).catch(()=>{});else if(t.dataset.go){const g=t.dataset.go;shut();g==='map'?mapa():level(g)}else if(t.id==='one')one();else if(t.id==='cr')trace();
  else if(t.id==='cp'){const s=lines().map(x=>{const d=document.createElement('div');d.innerHTML=x.h;return'  '.repeat(x.d)+d.textContent}).join('\n');navigator.clipboard?.writeText(s).then(()=>t.textContent='Copiado',()=>t.textContent='No se pudo')}};
-addEventListener('keydown',e=>{if($('md').hidden)return;if(e.key==='Escape')shut();if(e.key==='Tab'){const b=[...$('md').querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus()}});
+addEventListener('keydown',e=>{if($('md').hidden)return;if(e.key==='Escape')shut();if(e.key==='Tab'){const b=[...$('md').querySelectorAll('button,a[href]')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length]?.focus()}});
 $('sc').onclick=()=>{if(run||!L().g||!$('wn').hidden)return;probo=0;er='El dibujo se pinta solo cuando Pixel avanza. Usa las flechas de abajo';tone='no';ui()};
 $('pr').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s&&L().fx[+b.dataset.s]!=null)return;reset();

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidad | Pixel repara el computador</title>
+<meta name="description" content="Qué datos usa Pixel repara el computador. En resumen: no pedimos ninguno.">
+<meta name="theme-color" content="#f8c751">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="stylesheet" href="base.css">
+</head>
+<body class="pag">
+<main>
+<a class="vol" href="./">← Volver al juego</a>
+<h1>Política de privacidad</h1>
+<article>
+<p>Última actualización: 28 de diciembre de 2026.</p>
+<h2>En resumen</h2>
+<p>No pedimos tu nombre, tu correo ni ningún otro dato personal. No hay cuentas, avisos, cookies ni herramientas de seguimiento.</p>
+<h2>Tu avance</h2>
+<p>Los niveles que ganas, tus soluciones y si apagaste el sonido se guardan en tu propio navegador, en un espacio llamado almacenamiento local. Esa información no se nos envía, así que no podemos verla ni recuperarla. Si cambias de equipo o borras los datos del navegador, el avance se pierde.</p>
+<p>Puedes borrarlo cuando quieras:</p>
+<p><button id="bo" type="button">Borrar mi avance</button> <span id="re" role="status"></span></p>
+<h2>El servicio que aloja el sitio</h2>
+<p>El juego está alojado en GitHub Pages. Como cualquier servicio de este tipo, GitHub registra la dirección IP de quienes visitan el sitio, por motivos de seguridad. Nosotros no usamos ese registro. Los detalles están en la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+<h2>Niñas, niños y adolescentes</h2>
+<p>El juego está pensado para que también puedan jugar menores de edad. Por eso no pide datos, no tiene chat y no permite publicar nada.</p>
+<h2>Enlaces a otros sitios</h2>
+<p>Algunos enlaces y el botón de compartir por WhatsApp te llevan a otros sitios, que tienen sus propias políticas.</p>
+<h2>Cambios</h2>
+<p>Si más adelante el juego incorpora cuentas o estadísticas, actualizaremos esta página antes de activarlas.</p>
+<h2>Contacto</h2>
+<p>El responsable del sitio es NodoPixel, Chile. Para cualquier consulta sobre privacidad, escribe a <a href="mailto:info@nodopixel.cl">info@nodopixel.cl</a>.</p>
+<script>
+{const b=document.getElementById('bo'),r=document.getElementById('re');let ok=0;
+b.onclick=()=>{if(!ok){ok=1;b.textContent='Sí, borrar todo';r.textContent='Esto no se puede deshacer.';return}
+try{localStorage.removeItem('pixel-v2');localStorage.removeItem('pixel-v1');r.textContent='Listo, se borró tu avance en este navegador.'}catch{r.textContent='No se pudo borrar. Hazlo desde la configuración de tu navegador.'}b.hidden=true}}
+</script>
+</article>
+<footer><a href="./">Jugar</a><a href="acerca.html">Acerca de</a><a href="terminos.html">Términos</a><br><a href="https://nodopixel.cl" target="_blank" rel="noopener">Hecho por NodoPixel</a></footer>
+</main>
+</body>
+</html>

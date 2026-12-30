@@ -8,29 +8,6 @@ Juego web para aprender a programar desde cero, en español. Le das instruccione
 
 **[▶ Jugar ahora](https://mariohcl.github.io/nodo/)** · Gratis, sin avisos y sin crear cuenta.
 
-## De dónde nace la idea
-
-De **Lightbot**, un juego en que guías a un robot con instrucciones y, casi sin darte cuenta, aprendes a pensar como programador. Quise hacer algo con esa misma base, pero con un mundo propio.
-
-Llegar a Nodo tomó tres intentos. El primero fue un telar, que resultó difícil de entender. El segundo, un pudú que comía frutillas: más simple, pero muy parecido a Lightbot. El tercero se quedó en el mundo de la tecnología: un personaje que vive dentro del computador y lo repara por partes.
-
-## Por qué lo hice
-
-Quería que cualquier persona, sobre todo quien nunca ha programado, pudiera aprender jugando. Y que no se quedara solo en mover flechas, sino que viera que lo que acaba de armar ya es código.
-
-## Qué viene a solucionar
-
-| Lo que complica al empezar | Cómo lo aborda Nodo |
-| :--- | :--- |
-| Hay que aprender a escribir código antes de entender la lógica | Se parte con teclas grandes y dibujos. La lógica va primero |
-| Los conceptos suenan abstractos | Cada uno resuelve un problema visible: separar virus de correos, completar un dibujo, cambiar un número |
-| Cuesta pasar de los bloques al código real | Cada solución se puede ver en JavaScript, explicada línea por línea |
-| Hay que instalar algo, registrarse o saber inglés | Se abre en el navegador, sin cuenta y en español |
-
-## Objetivo
-
-Que quien termine el juego entienda las ideas que usa cualquier lenguaje de programación: **secuencias, bucles, condicionales, variables, funciones y recursión**.
-
 ## Los cuatro mundos
 
 Cada mundo es una parte del computador, y cada parte enseña algo distinto.

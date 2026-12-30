@@ -64,7 +64,9 @@ HTML, CSS y JavaScript, sin frameworks, librerías ni paso de build. Los dibujos
 
 | Archivo | Qué es |
 | :--- | :--- |
-| `index.html` | El juego completo: niveles, dibujos, motor y visor de código |
+| `index.html` | La estructura de la página |
+| `juego.js` | El juego: niveles, dibujos, motor y visor de código |
+| `juego.css` | Los estilos del juego |
 | `base.css` | Tipografías y estilos de las páginas de información |
 | `acerca.html`, `privacidad.html`, `terminos.html` | Páginas de información |
 | `fonts/` | Tipografías alojadas en el mismo sitio, con sus licencias |
